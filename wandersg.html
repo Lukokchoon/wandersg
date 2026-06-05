@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WanderSG — Travel Deals & Guides for Singaporeans</title>
+<meta name="description" content="Curated travel deals, hotel picks, and AI-powered guides for Singaporeans. Find the best prices on Agoda, Booking.com and Klook." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --brand: #1D6E5A;
+    --brand-light: #E1F5EE;
+    --brand-mid: #5DCAA5;
+    --brand-dark: #085041;
+    --accent: #D85A30;
+    --accent-light: #FAECE7;
+    --accent-dark: #993C1D;
+    --text: #1a1a1a;
+    --muted: #666;
+    --hint: #999;
+    --bg: #ffffff;
+    --surface: #f8f8f6;
+    --border: rgba(0,0,0,0.1);
+    --border-strong: rgba(0,0,0,0.18);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--brand-dark);
+    padding: .85rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: .01em;
+  }
+  .nav-logo span { color: var(--brand-mid); }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: .875rem;
+    font-weight: 400;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: .4rem 1rem;
+    border-radius: 6px;
+    font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: var(--accent-dark) !important; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #085041 0%, #1D9E75 55%, #5DCAA5 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.07) 0%, transparent 50%);
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: .8rem;
+    font-weight: 500;
+    padding: .35rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.25rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: .75rem;
+    position: relative;
+    line-height: 1.2;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.05rem;
+    font-weight: 300;
+    position: relative;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .search-wrap {
+    max-width: 580px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .search-bar {
+    display: flex;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    border: none;
+    outline: none;
+    font-size: .95rem;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: transparent;
+  }
+  .search-bar button {
+    padding: .85rem 1.75rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  .search-bar button:hover { background: var(--accent-dark); }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    position: relative;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong { display: block; color: #fff; font-size: 1.4rem; font-weight: 600; }
+  .hero-stat span { color: rgba(255,255,255,0.7); font-size: .8rem; }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* SECTION */
+  .section { margin-bottom: 3rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .section-link {
+    font-size: .85rem;
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .section-link:hover { text-decoration: underline; }
+
+  /* TABS */
+  .tabs-wrap {
+    background: var(--bg);
+    border-radius: var(--radius);
+    border: .5px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .tabs {
+    display: flex;
+    border-bottom: .5px solid var(--border);
+    overflow-x: auto;
+    padding: 0 .5rem;
+    background: var(--bg);
+  }
+  .tab {
+    padding: .9rem 1.25rem;
+    font-size: .875rem;
+    font-weight: 400;
+    cursor: pointer;
+    color: var(--muted);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .2s;
+    margin-bottom: -1px;
+  }
+  .tab.active {
+    color: var(--brand-dark);
+    font-weight: 500;
+    border-bottom-color: var(--brand);
+  }
+  .tab:hover:not(.active) { color: var(--text); }
+  .tab-content { padding: 1.5rem; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* DESTINATION CARDS */
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .dest-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    border: .5px solid var(--border);
+    background: var(--bg);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .dest-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .dest-thumb {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+  }
+  .dest-thumb.bali    { background: linear-gradient(135deg, #5DCAA5, #1D9E75); }
+  .dest-thumb.tokyo   { background: linear-gradient(135deg, #AFA9EC, #7F77DD); }
+  .dest-thumb.paris   { background: linear-gradient(135deg, #F0997B, #D85A30); }
+  .dest-thumb.maldives{ background: linear-gradient(135deg, #85B7EB, #378ADD); }
+  .dest-thumb.kyoto   { background: linear-gradient(135deg, #ED93B1, #D4537E); }
+  .dest-thumb.phuket  { background: linear-gradient(135deg, #EF9F27, #BA7517); }
+  .dest-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: rgba(0,0,0,0.35);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .dest-info { padding: .8rem 1rem; }
+  .dest-name { font-weight: 500; font-size: .9rem; }
+  .dest-sub { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+  /* DEAL CARDS */
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .deal-card {
+    background: var(--bg);
+    border: .5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+    transition: box-shadow .2s;
+  }
+  .deal-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .deal-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: .85rem; }
+  .deal-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .deal-icon.hotel    { background: var(--brand-light); }
+  .deal-icon.activity { background: var(--accent-light); }
+  .deal-title { font-weight: 500; font-size: .9rem; line-height: 1.35; }
+  .deal-loc { font-size: .78rem; color: var(--muted); margin-top: 3px; }
+  .deal-desc { font-size: .8rem; color: var(--muted); line-height: 1.55; margin-bottom: .85rem; }
+  .deal-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: .85rem;
+    border-top: .5px solid var(--border);
+  }
+  .deal-price { font-size: 1rem; font-weight: 500; }
+  .deal-price span { font-size: .75rem; font-weight: 400; color: var(--muted); }
+  .deal-orig { font-size: .78rem; color: var(--hint); text-decoration: line-through; }
+  .deal-save { font-size: .72rem; color: var(--brand); font-weight: 500; }
+  .btn-affiliate {
+    padding: .4rem .95rem;
+    border-radius: 6px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  .btn-affiliate:hover { opacity: .85; }
+  .btn-agoda   { background: #E11B4C; color: #fff; }
+  .btn-booking { background: #003580; color: #fff; }
+  .btn-klook   { background: #FF5722; color: #fff; }
+
+  /* AFFILIATE DISCLOSURE */
+  .disclosure {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: 1.25rem;
+    padding: .65rem 1rem;
+    background: var(--brand-light);
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--brand);
+    line-height: 1.5;
+  }
+
+  /* AI GENERATOR */
+  .ai-section {
+    background: var(--bg);
+    border: .5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+  }
+  .ai-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: .5rem;
+  }
+  .ai-badge {
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    font-size: .75rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .ai-desc {
+    font-size: .875rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.65;
+  }
+  .field-label {
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: .6rem;
+  }
+  .pill-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .pill {
+    padding: .4rem .95rem;
+    border-radius: 20px;
+    border: .5px solid var(--border-strong);
+    font-size: .82rem;
+    cursor: pointer;
+    background: var(--bg);
+    color: var(--muted);
+    transition: all .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .pill:hover { border-color: var(--brand); color: var(--brand-dark); }
+  .pill.active-dest { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .pill.active-type { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tone-row { display: flex; gap: 10px; margin-bottom: 1.5rem; align-items: center; }
+  .tone-row select {
+    padding: .55rem .9rem;
+    border-radius: var(--radius-sm);
+    border: .5px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .875rem;
+    outline: none;
+    cursor: pointer;
+  }
+  .tone-row select:focus { border-color: var(--brand); }
+  .api-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    align-items: center;
+    padding: .75rem 1rem;
+    background: #fffbf0;
+    border: .5px solid #EF9F27;
+    border-radius: var(--radius-sm);
+  }
+  .api-row label { font-size: .82rem; color: #633806; font-weight: 500; white-space: nowrap; }
+  .api-row input {
+    flex: 1;
+    padding: .5rem .75rem;
+    border-radius: 6px;
+    border: .5px solid #EF9F27;
+    font-size: .82rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+  }
+  .api-row input:focus { border-color: var(--brand); }
+  .api-hint { font-size: .72rem; color: #854F0B; margin-top: .35rem; }
+  .generate-btn {
+    width: 100%;
+    padding: .95rem;
+    background: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .2s, opacity .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .generate-btn:hover { background: var(--brand-dark); }
+  .generate-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .output-area {
+    margin-top: 1.5rem;
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: none;
+  }
+  .output-area.visible { display: block; }
+  .output-area h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .output-area p {
+    font-size: .9rem;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: .85rem;
+  }
+  .output-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .btn-copy {
+    padding: .5rem 1.1rem;
+    border-radius: 6px;
+    border: .5px solid var(--border-strong);
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background .15s;
+  }
+  .btn-copy:hover { background: var(--surface); }
+  .affiliate-links-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: .5px solid var(--border);
+  }
+  .aff-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: .35rem .85rem;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity .2s;
+  }
+  .aff-badge:hover { opacity: .85; }
+  .aff-agoda   { background: #fde8ee; color: #8b0024; }
+  .aff-klook   { background: var(--accent-light); color: #4A1B0C; }
+  .aff-booking { background: #e6effa; color: #003580; }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    display: none;
+  }
+  .generate-btn.loading .spinner { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* HOW IT WORKS */
+  .how-section {
+    background: var(--brand-dark);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .how-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.6rem;
+    margin-bottom: .5rem;
+  }
+  .how-section > p {
+    color: rgba(255,255,255,0.7);
+    font-size: .9rem;
+    margin-bottom: 2rem;
+  }
+  .steps {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .step {
+    flex: 1;
+    min-width: 180px;
+    max-width: 220px;
+    background: rgba(255,255,255,0.08);
+    border: .5px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--brand-mid);
+    color: var(--brand-dark);
+    font-weight: 600;
+    font-size: .9rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto .85rem;
+  }
+  .step h3 { color: #fff; font-size: .9rem; font-weight: 500; margin-bottom: .4rem; }
+  .step p { color: rgba(255,255,255,0.65); font-size: .8rem; line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.6);
+    padding: 2rem;
+    text-align: center;
+    font-size: .82rem;
+    line-height: 1.7;
+  }
+  footer a { color: var(--brand-mid); text-decoration: none; }
+  footer strong { color: rgba(255,255,255,0.85); }
+  .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: .75rem; flex-wrap: wrap; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { padding: .75rem 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1rem 2.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .main { padding: 1.5rem 1rem 3rem; }
+    .tab-content { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Wander<span>SG</span></a>
+  <div class="nav-links">
+    <a href="#destinations">Destinations</a>
+    <a href="#hotels">Hotels</a>
+    <a href="#activities">Activities</a>
+    <a href="#generator">AI Generator</a>
+    <a href="#how" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">✈ For Singaporeans, by Singaporeans</div>
+  <h1>Your next getaway<br>starts here</h1>
+  <p>Curated hotel deals, activities, and AI-powered travel guides — all with affiliate links that earn you passive income.</p>
+  <div class="search-wrap">
+    <div class="search-bar">
+      <input type="text" id="heroSearch" placeholder="Search a destination (Bali, Tokyo, Paris…)" onkeydown="if(event.key==='Enter')doSearch()" />
+      <button onclick="doSearch()">Search</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>6+</strong><span>Destinations</span></div>
+    <div class="hero-stat"><strong>3</strong><span>Affiliate platforms</span></div>
+    <div class="hero-stat"><strong>AI</strong><span>Content engine</span></div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TABS SECTION -->
+  <div class="tabs-wrap" id="destinations">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'tab-dest')">🌍 Destinations</div>
+      <div class="tab" onclick="switchTab(this,'tab-hotels')" id="nav-hotels">🏨 Hotels</div>
+      <div class="tab" onclick="switchTab(this,'tab-activities')" id="nav-activities">🎫 Activities</div>
+      <div class="tab" onclick="switchTab(this,'tab-gen')" id="nav-gen">✦ AI Content Generator</div>
+    </div>
+    <div class="tab-content">
+
+      <!-- DESTINATIONS -->
+      <div id="tab-dest" class="tab-panel active">
+        <div class="section-header">
+          <span class="section-title" style="font-size:1.1rem;">Popular from Singapore</span>
+          <span style="font-size:.8rem;color:var(--muted);">Click a destination to generate content</span>
+        </div>
+        <div class="dest-grid">
+          <div class="dest-card" onclick="goGen('Bali')">
+            <div class="dest-thumb bali"><span>🌴</span><span class="dest-badge">🔥 Hot</span></div>
+            <div class="dest-info"><div class="dest-name">Bali</div><div class="dest-sub">Indonesia · 2h 30m</div></div>
+          </div>
+          <div class="dest-card" onclick="goGen('Tokyo')">
+            <div class="dest-thumb tokyo"><span>🗼</span></div>
+            <div class="dest-info"><div class="dest-name">Tokyo</div><div class="dest-sub">Japan · 7h</div></div>
+          </div>
+          <div class="dest-card" onclick="goGen('Paris')">
+            <div class="dest-thumb paris"><span>🗺️</span></div>
+            <div class="dest-info"><div class="dest-name">Paris</div><div class="dest-sub">France · 13h</div></div>
+          </div>
+          <div class="dest-card" onclick="goGen('Maldives')">
+            <div class="dest-thumb maldives"><span>🏝️</span><span class="dest-badge">✨ Trending</span></div>
+            <div class="dest-info"><div class="dest-name">Maldives</div><div class="dest-sub">Maldives · 4h</div></div>
+          </div>
+          <div class="dest-card" onclick="goGen('Kyoto')">
+            <div class="dest-thumb kyoto"><span>⛩️</span></div>
+            <div class="dest-info"><div class="dest-name">Kyoto</div><div class="dest-sub">Japan · 7h</div></div>
+          </div>
+          <div class="dest-card" onclick="goGen('Phuket')">
+            <div class="dest-thumb phuket"><span>🌊</span></div>
+            <div class="dest-info"><div class="dest-name">Phuket</div><div class="dest-sub">Thailand · 1h 30m</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOTELS -->
+      <div id="tab-hotels" class="tab-panel">
+        <div class="deals-grid">
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon hotel">🏨</div>
+              <div><div class="deal-title">The Layar Private Villas</div><div class="deal-loc">📍 Seminyak, Bali</div></div>
+            </div>
+            <p class="deal-desc">Infinity pool villa, 2 bedrooms. Includes daily breakfast and free airport transfer. Perfect for couples or small families.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$280 <span>/ night</span></div>
+                <div class="deal-orig">S$380 <span class="deal-save">↓ Save 26%</span></div>
+              </div>
+              <button class="btn-affiliate btn-agoda" onclick="openAff('https://www.agoda.com/?cid=YOUR_AGODA_CID','Agoda')">Book Agoda</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon hotel">🏨</div>
+              <div><div class="deal-title">Park Hyatt Tokyo</div><div class="deal-loc">📍 Shinjuku, Tokyo</div></div>
+            </div>
+            <p class="deal-desc">Iconic 5-star with city skyline views. Club lounge access, infinity pool on 47th floor. Legendary Lost in Translation setting.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$520 <span>/ night</span></div>
+                <div class="deal-orig">S$680 <span class="deal-save">↓ Save 23%</span></div>
+              </div>
+              <button class="btn-affiliate btn-booking" onclick="openAff('https://www.booking.com/index.html?aid=YOUR_BOOKING_AID','Booking.com')">Booking.com</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon hotel">🏨</div>
+              <div><div class="deal-title">W Maldives</div><div class="deal-loc">📍 Fesdu Island, Maldives</div></div>
+            </div>
+            <p class="deal-desc">Overwater bungalow with glass floor panel. All-inclusive package with unlimited watersports and dining.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$950 <span>/ night</span></div>
+                <div class="deal-orig">S$1,250 <span class="deal-save">↓ Save 24%</span></div>
+              </div>
+              <button class="btn-affiliate btn-agoda" onclick="openAff('https://www.agoda.com/?cid=YOUR_AGODA_CID','Agoda')">Book Agoda</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon hotel">🏨</div>
+              <div><div class="deal-title">Kimpton Kitalay Samui</div><div class="deal-loc">📍 Koh Samui, Thailand</div></div>
+            </div>
+            <p class="deal-desc">Adults-only boutique resort. Private beachfront, rooftop bar, and award-winning Thai spa included in the rate.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$310 <span>/ night</span></div>
+                <div class="deal-orig">S$420 <span class="deal-save">↓ Save 26%</span></div>
+              </div>
+              <button class="btn-affiliate btn-booking" onclick="openAff('https://www.booking.com/index.html?aid=YOUR_BOOKING_AID','Booking.com')">Booking.com</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon hotel">🏨</div>
+              <div><div class="deal-title">Hôtel de Crillon, Paris</div><div class="deal-loc">📍 Place de la Concorde, Paris</div></div>
+            </div>
+            <p class="deal-desc">Historic 5-star palace on the Seine. Michelin-starred Les Ambassadeurs restaurant on-site. Unrivalled Parisian luxury.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$1,100 <span>/ night</span></div>
+                <div class="deal-orig">S$1,400 <span class="deal-save">↓ Save 21%</span></div>
+              </div>
+              <button class="btn-affiliate btn-booking" onclick="openAff('https://www.booking.com/index.html?aid=YOUR_BOOKING_AID','Booking.com')">Booking.com</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon hotel">🏨</div>
+              <div><div class="deal-title">Hoshinoya Kyoto</div><div class="deal-loc">📍 Arashiyama, Kyoto</div></div>
+            </div>
+            <p class="deal-desc">Ryokan accessible only by boat. Traditional kaiseki dinner and yukata included. Book months in advance.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$780 <span>/ night</span></div>
+                <div class="deal-orig">S$960 <span class="deal-save">↓ Save 19%</span></div>
+              </div>
+              <button class="btn-affiliate btn-agoda" onclick="openAff('https://www.agoda.com/?cid=YOUR_AGODA_CID','Agoda')">Book Agoda</button>
+            </div>
+          </div>
+        </div>
+        <p class="disclosure">💡 <strong>Affiliate disclosure:</strong> WanderSG earns a small commission when you book through our links — at no extra cost to you. We only recommend places we'd genuinely stay at.</p>
+      </div>
+
+      <!-- ACTIVITIES -->
+      <div id="tab-activities" class="tab-panel">
+        <div class="deals-grid">
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon activity">🎭</div>
+              <div><div class="deal-title">Ubud Kecak Fire Dance + Tanah Lot</div><div class="deal-loc">📍 Bali, Indonesia</div></div>
+            </div>
+            <p class="deal-desc">Full-day small-group tour (max 12 pax). Hotel pickup included. Sunset fire dance performance at Uluwatu temple.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$65 <span>/ pax</span></div>
+                <div class="deal-orig">S$85 <span class="deal-save">↓ Save 24%</span></div>
+              </div>
+              <button class="btn-affiliate btn-klook" onclick="openAff('https://www.klook.com/en-SG/?aid=YOUR_KLOOK_AID','Klook')">Book Klook</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon activity">🎭</div>
+              <div><div class="deal-title">TeamLab Planets Tokyo</div><div class="deal-loc">📍 Toyosu, Tokyo</div></div>
+            </div>
+            <p class="deal-desc">Immersive digital art experience. Walk through mirrored infinity rooms and light installations. Skip-the-line entry.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$42 <span>/ pax</span></div>
+                <div class="deal-orig">S$50 <span class="deal-save">↓ Save 16%</span></div>
+              </div>
+              <button class="btn-affiliate btn-klook" onclick="openAff('https://www.klook.com/en-SG/?aid=YOUR_KLOOK_AID','Klook')">Book Klook</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon activity">🎭</div>
+              <div><div class="deal-title">Phi Phi Island Speed Boat Day Trip</div><div class="deal-loc">📍 Phuket, Thailand</div></div>
+            </div>
+            <p class="deal-desc">Snorkelling at Maya Bay and Monkey Beach. Lunch, snorkel equipment, and hotel transfer included.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$78 <span>/ pax</span></div>
+                <div class="deal-orig">S$95 <span class="deal-save">↓ Save 18%</span></div>
+              </div>
+              <button class="btn-affiliate btn-klook" onclick="openAff('https://www.klook.com/en-SG/?aid=YOUR_KLOOK_AID','Klook')">Book Klook</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon activity">🎭</div>
+              <div><div class="deal-title">Seine River Dinner Cruise</div><div class="deal-loc">📍 Paris, France</div></div>
+            </div>
+            <p class="deal-desc">2-hour evening cruise past Notre-Dame and the Eiffel Tower. 3-course French dinner with wine pairing included.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$110 <span>/ pax</span></div>
+                <div class="deal-orig">S$138 <span class="deal-save">↓ Save 20%</span></div>
+              </div>
+              <button class="btn-affiliate btn-klook" onclick="openAff('https://www.klook.com/en-SG/?aid=YOUR_KLOOK_AID','Klook')">Book Klook</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon activity">🎭</div>
+              <div><div class="deal-title">Kyoto Geisha District Night Walk</div><div class="deal-loc">📍 Gion, Kyoto</div></div>
+            </div>
+            <p class="deal-desc">Expert-guided evening walk through Gion's lantern-lit alleys. Includes matcha tea ceremony at a 200-year-old teahouse.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$72 <span>/ pax</span></div>
+                <div class="deal-orig">S$88 <span class="deal-save">↓ Save 18%</span></div>
+              </div>
+              <button class="btn-affiliate btn-klook" onclick="openAff('https://www.klook.com/en-SG/?aid=YOUR_KLOOK_AID','Klook')">Book Klook</button>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div class="deal-header">
+              <div class="deal-icon activity">🎭</div>
+              <div><div class="deal-title">Maldives Sunset Dolphin Cruise</div><div class="deal-loc">📍 North Malé Atoll, Maldives</div></div>
+            </div>
+            <p class="deal-desc">Spot wild spinner dolphins at dusk. Traditional dhoni boat with fresh coconut and canapes on board.</p>
+            <div class="deal-footer">
+              <div>
+                <div class="deal-price">S$55 <span>/ pax</span></div>
+                <div class="deal-orig">S$70 <span class="deal-save">↓ Save 21%</span></div>
+              </div>
+              <button class="btn-affiliate btn-klook" onclick="openAff('https://www.klook.com/en-SG/?aid=YOUR_KLOOK_AID','Klook')">Book Klook</button>
+            </div>
+          </div>
+        </div>
+        <p class="disclosure">💡 <strong>Affiliate disclosure:</strong> WanderSG earns a small commission when you book through our links — at no extra cost to you.</p>
+      </div>
+
+      <!-- AI GENERATOR -->
+      <div id="tab-gen" class="tab-panel" id="generator">
+        <div class="ai-section">
+          <div class="ai-header">
+            <span class="section-title" style="font-size:1.1rem;">AI Blog Content Generator</span>
+            <span class="ai-badge">Powered by Claude</span>
+          </div>
+          <p class="ai-desc">Generate SEO-friendly travel blog posts with embedded affiliate link placeholders. Paste content directly into your blog or website.</p>
+
+          <!-- API KEY -->
+          <div class="api-row">
+            <label for="apiKey">🔑 Anthropic API key</label>
+            <input type="password" id="apiKey" placeholder="sk-ant-…" autocomplete="off" />
+          </div>
+          <p class="api-hint" style="margin:-1rem 0 1.25rem;padding:0 1rem;font-size:.75rem;color:var(--muted);">Get your free API key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--brand);">console.anthropic.com</a>. Your key is never stored.</p>
+
+          <div class="field-label">Destination</div>
+          <div class="pill-group" id="dest-pills">
+            <div class="pill active-dest" onclick="pickDest(this)">Bali</div>
+            <div class="pill" onclick="pickDest(this)">Tokyo</div>
+            <div class="pill" onclick="pickDest(this)">Phuket</div>
+            <div class="pill" onclick="pickDest(this)">Kyoto</div>
+            <div class="pill" onclick="pickDest(this)">Maldives</div>
+            <div class="pill" onclick="pickDest(this)">Paris</div>
+          </div>
+
+          <div class="field-label">Content type</div>
+          <div class="pill-group" id="type-pills">
+            <div class="pill active-type" onclick="pickType(this)">5-day itinerary</div>
+            <div class="pill" onclick="pickType(this)">Hotel roundup</div>
+            <div class="pill" onclick="pickType(this)">Things to do</div>
+            <div class="pill" onclick="pickType(this)">Budget tips</div>
+            <div class="pill" onclick="pickType(this)">Food guide</div>
+            <div class="pill" onclick="pickType(this)">Family trip</div>
+          </div>
+
+          <div class="field-label">Tone</div>
+          <div class="tone-row">
+            <select id="toneSelect">
+              <option>Friendly &amp; casual</option>
+              <option>Expert &amp; authoritative</option>
+              <option>Budget-savvy</option>
+              <option>Luxury &amp; aspirational</option>
+              <option>Family-friendly</option>
+            </select>
+          </div>
+
+          <button class="generate-btn" id="genBtn" onclick="generateContent()">
+            <span id="genBtnText">✦ Generate blog content</span>
+            <div class="spinner" id="genSpinner"></div>
+          </button>
+
+          <div class="output-area" id="outputArea">
+            <h2 id="outputTitle"></h2>
+            <div id="outputBody"></div>
+            <div class="affiliate-links-row">
+              <span style="font-size:.78rem;color:var(--muted);align-self:center;">Replace with your tracked links →</span>
+              <a class="aff-badge aff-agoda" href="https://partners.agoda.com" target="_blank">🏨 Agoda affiliate</a>
+              <a class="aff-badge aff-klook" href="https://affiliate.klook.com" target="_blank">🎫 Klook affiliate</a>
+              <a class="aff-badge aff-booking" href="https://www.booking.com/affiliate-program.html" target="_blank">🌐 Booking.com affiliate</a>
+            </div>
+            <div class="output-actions">
+              <button class="btn-copy" onclick="copyContent()">📋 Copy content</button>
+              <button class="btn-copy" onclick="generateContent()">↺ Regenerate</button>
+            </div>
+            <p class="disclosure" style="margin-top:1rem;">Remember to add <strong>*Affiliate disclosure: This post contains affiliate links. We may earn a commission at no extra cost to you.*</strong> at the top of your published post, as required by the FTC and Singapore's CPFTA.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <h2>Start earning in 4 steps</h2>
+  <p>Set up your travel affiliate blog and earn passive income from every booking</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Join affiliate programmes</h3>
+      <p>Sign up free on Agoda Partners, Booking.com Affiliate, and Klook Affiliate</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Replace the links</h3>
+      <p>Swap placeholder URLs with your personalised affiliate tracking links</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Generate content</h3>
+      <p>Use the AI generator to produce SEO blog posts for every destination</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>Publish & earn</h3>
+      <p>Host on Carrd, WordPress, or GitHub Pages and earn per booking</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="https://partners.agoda.com" target="_blank">Agoda affiliate programme</a>
+    <a href="https://www.booking.com/affiliate-program.html" target="_blank">Booking.com affiliate</a>
+    <a href="https://affiliate.klook.com" target="_blank">Klook affiliate</a>
+    <a href="https://console.anthropic.com" target="_blank">Anthropic API</a>
+  </div>
+  <p><strong>WanderSG</strong> — A travel affiliate site template for Singaporeans.</p>
+  <p style="margin-top:.4rem;">This site contains affiliate links. We may earn a commission when you book through our links, at no extra cost to you.</p>
+</footer>
+
+<script>
+  // State
+  let selDest = 'Bali';
+  let selType = '5-day itinerary';
+  let isGenerating = false;
+
+  // Tab switching
+  function switchTab(el, panelId) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  // Destination pill
+  function pickDest(el) {
+    document.querySelectorAll('#dest-pills .pill').forEach(p => p.classList.remove('active-dest'));
+    el.classList.add('active-dest');
+    selDest = el.textContent;
+  }
+
+  // Type pill
+  function pickType(el) {
+    document.querySelectorAll('#type-pills .pill').forEach(p => p.classList.remove('active-type'));
+    el.classList.add('active-type');
+    selType = el.textContent;
+  }
+
+  // Navigate to generator with pre-selected destination
+  function goGen(dest) {
+    document.querySelectorAll('.tab')[3].click();
+    selDest = dest;
+    document.querySelectorAll('#dest-pills .pill').forEach(p => {
+      p.classList.toggle('active-dest', p.textContent === dest);
+    });
+    document.getElementById('tab-gen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Search handler
+  function doSearch() {
+    const q = document.getElementById('heroSearch').value.trim().toLowerCase();
+    const dests = ['Bali','Tokyo','Paris','Maldives','Kyoto','Phuket'];
+    const match = dests.find(d => d.toLowerCase().includes(q));
+    if (match) {
+      goGen(match);
+    } else if (q) {
+      document.querySelectorAll('.tab')[0].click();
+      document.getElementById('destinations').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // Open affiliate link
+  function openAff(url, platform) {
+    if (url.includes('YOUR_')) {
+      alert('⚠️ Replace YOUR_' + platform.toUpperCase().replace('.','').replace(' ','_') + '_AID in the HTML with your actual affiliate ID from ' + platform + '\'s partner portal.\n\nOnce replaced, this button will link directly to your tracked affiliate URL.');
+    } else {
+      window.open(url, '_blank');
+    }
+  }
+
+  // Generate content
+  async function generateContent() {
+    if (isGenerating) return;
+    const apiKey = document.getElementById('apiKey').value.trim();
+    if (!apiKey) {
+      alert('Please enter your Anthropic API key to use the AI generator.\n\nGet one free at: console.anthropic.com');
+      document.getElementById('apiKey').focus();
+      return;
+    }
+
+    isGenerating = true;
+    const btn = document.getElementById('genBtn');
+    const out = document.getElementById('outputArea');
+    const tone = document.getElementById('toneSelect').value;
+
+    btn.disabled = true;
+    btn.classList.add('loading');
+    document.getElementById('genBtnText').textContent = 'Generating…';
+    out.classList.add('visible');
+    document.getElementById('outputTitle').textContent = 'Writing your post…';
+    document.getElementById('outputBody').innerHTML = '<p style="color:var(--muted);">Claude is crafting your travel content. This takes about 10–15 seconds…</p>';
+
+    const prompt = `You are a travel blogger writing for Singaporean readers. Write a "${selType}" blog post about ${selDest} in a "${tone}" tone.
+
+Structure your response as:
+- First line: TITLE: [your compelling SEO headline]
+- Then 4-5 paragraphs of genuinely useful travel content for Singaporeans (mention visa requirements if relevant, best time to fly from Singapore, flight duration, rough budget)
+- Naturally weave in recommendations to book hotels via Agoda or Booking.com — mark EXACTLY where an affiliate link would go with the text [BOOK_HOTEL]
+- Naturally weave in recommendations to book activities via Klook — mark EXACTLY where an affiliate link would go with the text [BOOK_ACTIVITY]  
+- End with a short punchy call-to-action paragraph
+
+Rules:
+- Maximum 400 words
+- Write in flowing prose only — no headers, no bullet points, no markdown
+- Be specific: name real hotels, areas, dishes, attractions
+- Sound like a real Singaporean travel blogger, not a generic AI`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error?.message || 'API error ' + res.status);
+      }
+
+      const data = await res.json();
+      const raw = data.content?.[0]?.text || '';
+      const lines = raw.split('\n').filter(l => l.trim());
+
+      let title = selDest + ' Travel Guide';
+      let body = raw;
+
+      if (lines[0] && lines[0].startsWith('TITLE:')) {
+        title = lines[0].replace('TITLE:', '').trim();
+        body = lines.slice(1).join('\n\n').trim();
+      }
+
+      // Replace markers with styled link placeholders
+      const htmlBody = body
+        .replace(/\[BOOK_HOTEL\]/g, '<a href="YOUR_AGODA_OR_BOOKING_LINK" style="color:var(--brand);font-weight:500;text-decoration:underline;">[book here — add your affiliate link]</a>')
+        .replace(/\[BOOK_ACTIVITY\]/g, '<a href="YOUR_KLOOK_LINK" style="color:var(--accent);font-weight:500;text-decoration:underline;">[book here — add your Klook link]</a>')
+        .split('\n\n')
+        .filter(p => p.trim())
+        .map(p => `<p>${p.trim()}</p>`)
+        .join('');
+
+      document.getElementById('outputTitle').textContent = title;
+      document.getElementById('outputBody').innerHTML = htmlBody;
+
+    } catch (e) {
+      document.getElementById('outputTitle').textContent = 'Error';
+      document.getElementById('outputBody').innerHTML = `<p style="color:#c0392b;">⚠️ ${e.message}</p><p style="color:var(--muted);font-size:.85rem;">Check that your API key is correct and has credits available. Get a key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--brand);">console.anthropic.com</a>.</p>`;
+    }
+
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    document.getElementById('genBtnText').textContent = '✦ Generate blog content';
+    isGenerating = false;
+  }
+
+  // Copy generated content
+  function copyContent() {
+    const title = document.getElementById('outputTitle').textContent;
+    const body = document.getElementById('outputBody').innerText;
+    const full = title + '\n\n' + body;
+    navigator.clipboard.writeText(full).then(() => {
+      const btn = event.target;
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => { btn.textContent = '📋 Copy content'; }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
